@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/select";
 import { Database, Download, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
+import { useGetSchemas } from "@/pages/common-services/useGetSchemas";
 
 interface DatabaseTable {
   table_name: string;
@@ -73,6 +74,8 @@ const DatabaseIntegration: React.FC<DatabaseIntegrationProps> = ({
   const [isLoadingParentColumns, setIsLoadingParentColumns] = useState(false);
   const [isLoadingChildColumns, setIsLoadingChildColumns] = useState(false);
 
+  const { data: schemas } = useGetSchemas();
+  
   const loadTables = async (schema: string) => {
     if (!schema) return;
 
@@ -286,9 +289,14 @@ const DatabaseIntegration: React.FC<DatabaseIntegrationProps> = ({
                 <SelectValue placeholder="Select a schema" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="public">public</SelectItem>
+                 {schemas && schemas.map((schema: SchemaType) => (
+                                        <SelectItem key={schema.schema_name} value={schema.schema_name}>
+                                          {schema.schema_name}
+                                        </SelectItem>
+                                      ))}
+                {/* <SelectItem value="public">public</SelectItem>
                 <SelectItem value="seed">seed</SelectItem>
-                <SelectItem value="core_data">core_data</SelectItem>
+                <SelectItem value="core_data">core_data</SelectItem> */}
               </SelectContent>
             </Select>
           </div>
