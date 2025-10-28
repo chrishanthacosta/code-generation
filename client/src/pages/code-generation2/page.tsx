@@ -1431,14 +1431,15 @@ export const useDelete${parentEntityUpper}Mutation = () => {
     backendFields: any
   ) => {
     return `import express from 'express';
+    import { db_pool } from '../db-pool';
 const ${parentEntityUpper} = express.Router();
 
 // GET /${parentEntityLower}s/get-all - Get all ${parentEntityLower}s with pagination
 ${parentEntityUpper}.get('/get-all', async (req, res) => {
   try {
-    const pool = req.tenantPool;
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
+
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 10;
     const offset = (page - 1) * limit;
     const search = req.query.search || '';
     const sortField = req.query.sortField || '${
@@ -1465,7 +1466,7 @@ ${parentEntityUpper}.get('/get-all', async (req, res) => {
     const countQuery = \`SELECT COUNT(*) FROM ${
       parentTable.tableName
     } \${whereClause}\`;
-    const countResult = await pool.query(countQuery, searchParams);
+    const countResult = await db_pool.query(countQuery, searchParams);
     const total = parseInt(countResult.rows[0].count);
 
     // Get ${parentEntityLower}s with pagination, search, and sorting
@@ -1473,10 +1474,10 @@ ${parentEntityUpper}.get('/get-all', async (req, res) => {
       backendFields.parent.selectFields
     } FROM ${
       parentTable.tableName
-    } \${whereClause} ORDER BY "\${sortField}" \${sortOrder.toUpperCase()} LIMIT $\${searchParams.length + 1} OFFSET $\${searchParams.length + 2}\`;
+    } \${whereClause} ORDER BY "\${sortField}" \${(sortOrder as string).toUpperCase()} LIMIT $\${searchParams.length + 1} OFFSET $\${searchParams.length + 2}\`;
     
     const queryParams = [...searchParams, limit, offset];
-    const result = await pool.query(selectQuery, queryParams);
+    const result = await db_pool.query(selectQuery, queryParams);
 
     res.json({
       data: result.rows,
@@ -1494,11 +1495,11 @@ ${parentEntityUpper}.get('/get-all', async (req, res) => {
 // GET /${parentEntityLower}s/get-by-id/:id - Get ${parentEntityLower} by ID with ${childEntityLower} items
 ${parentEntityUpper}.get('/get-by-id/:id', async (req, res) => {
   try {
-    const pool = req.tenantPool;
+    
     const { id } = req.params;
 
     // Get ${parentEntityLower}
-    const ${parentEntityLower}Result = await pool.query(
+    const ${parentEntityLower}Result = await db_pool.query(
       'SELECT ${backendFields.parent.selectFields} FROM ${
       parentTable.tableName
     } WHERE ${parentTable.primaryKey || "id"} = $1',
@@ -1510,7 +1511,7 @@ ${parentEntityUpper}.get('/get-by-id/:id', async (req, res) => {
     }
 
     // Get ${childEntityLower} items
-    const ${childEntityLower}Result = await pool.query(
+    const ${childEntityLower}Result = await db_pool.query(
       'SELECT ${backendFields.child.selectFields} FROM ${
       childTable.tableName
     } WHERE ${childTable.foreignKey} = $1',
@@ -1529,8 +1530,8 @@ ${parentEntityUpper}.get('/get-by-id/:id', async (req, res) => {
 
 // POST /${parentEntityLower}s/create - Create ${parentEntityLower} with ${childEntityLower} items
 ${parentEntityUpper}.post('/create', async (req, res) => {
-  const pool = req.tenantPool;
-  const client = await pool.connect();
+ 
+  const client = await db_pool.connect();
   
   try {
     await client.query('BEGIN');
@@ -1580,8 +1581,8 @@ ${parentEntityUpper}.post('/create', async (req, res) => {
 
 // PUT /${parentEntityLower}s/update/:id - Update ${parentEntityLower} with ${childEntityLower} items
 ${parentEntityUpper}.put('/update/:id', async (req, res) => {
-  const pool = req.tenantPool;
-  const client = await pool.connect();
+  
+  const client = await db_pool.connect();
   
   try {
     await client.query('BEGIN');
@@ -1640,8 +1641,8 @@ ${parentEntityUpper}.put('/update/:id', async (req, res) => {
 
 // DELETE /${parentEntityLower}s/delete/:id - Delete ${parentEntityLower} and associated ${childEntityLower} items
 ${parentEntityUpper}.delete('/delete/:id', async (req, res) => {
-  const pool = req.tenantPool;
-  const client = await pool.connect();
+  
+  const client = await db_pool.connect();
   
   try {
     await client.query('BEGIN');
@@ -1817,6 +1818,19 @@ const ${parentEntityUpper}EditWrapper = () => {
           path: backendEntityPath,
           content: generatedCode.backendRoutes,
           type: "backend",
+        },
+        {
+          type: "backend",
+          filename: `db-pool.ts`,
+          path: "../" + backendRoutePath,
+          content: `import { Pool } from 'pg';
+            export const db_pool = new Pool({
+            host: '47.250.50.239',
+              port: 5432,
+              user: 'pos_dev_user',
+              password: '2@Galgamu',
+              database: 'pos-central',
+            });`,
         },
       ];
 

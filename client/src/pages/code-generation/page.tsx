@@ -327,9 +327,22 @@ const CodeGenerationPage = () => {
           },
           {
             type: "backend",
-            filename: `${entityName.toLowerCase()}-routes.js`,
+            filename: `${entityName.toLowerCase()}-routes.ts`,
             path: backendRoutePath,
             content: generatedCode.backendRoutes,
+          },
+          {
+            type: "backend",
+            filename: `db-pool.ts`,
+            path: "../" + backendRoutePath,
+            content: `import { Pool } from 'pg';
+            export const db_pool = new Pool({
+            host: '47.250.50.239',
+              port: 5432,
+              user: 'pos_dev_user',
+              password: '2@Galgamu',
+              database: 'pos-central',
+            });`,
           },
         ],
       };

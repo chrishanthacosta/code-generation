@@ -975,8 +975,8 @@ const pool = require('../config/database'); // Assuming you have a database conf
 // GET /${parentEntityLower}s - Get all ${parentEntityLower}s with pagination
 router.get('/${parentEntityLower}s', async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 10;
     const offset = (page - 1) * limit;
 
     // Get total count
