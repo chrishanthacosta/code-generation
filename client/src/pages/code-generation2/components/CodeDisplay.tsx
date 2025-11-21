@@ -122,7 +122,7 @@ const CodeDisplay: React.FC<CodeDisplayProps> = ({
     {
       id: "backend",
       title: "Backend Routes",
-      filename: `${parentEntityName.toLowerCase()}-routes.js`,
+      filename: `${parentEntityName.toLowerCase()}-routes.ts`,
       content: generatedCode.backendRoutes,
       icon: <Database className="w-4 h-4" />,
     },

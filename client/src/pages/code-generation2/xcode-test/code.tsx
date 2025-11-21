@@ -2248,7 +2248,7 @@ export default ${parentEntityUpper};`;
           },
           {
             type: "backend",
-            filename: `${parentTable.entityName.toLowerCase()}-routes.js`,
+            filename: `${parentTable.entityName.toLowerCase()}-routes.ts`,
             path: backendRoutePath,
             content: generatedCode.backendRoutes,
           },
@@ -3026,7 +3026,7 @@ export default ${parentEntityUpper};`;
                     <div>
                       • {backendRoutePath}/
                       {parentTable.entityName.toLowerCase() || "parent"}
-                      -routes.js
+                      -routes.ts
                     </div>
                   </div>
                 </div>
@@ -3073,7 +3073,7 @@ export default ${parentEntityUpper};`;
               },
               backend: {
                 code: generatedCode.backendRoutes,
-                filename: `${parentTable.entityName.toLowerCase()}-routes.js`,
+                filename: `${parentTable.entityName.toLowerCase()}-routes.ts`,
               },
             }).map(([key, { code, filename }]) => (
               <TabsContent key={key} value={key} className="space-y-4">

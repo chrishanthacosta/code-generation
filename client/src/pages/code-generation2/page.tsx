@@ -1721,7 +1721,7 @@ const ${parentEntityUpper}EditWrapper = () => {
     return {
       routeImport,
       routeElement,
-      backendRouteImport: `import ${parentEntityUpper}Routes from "./routes/${parentEntityLower}-routes.js";`,
+      backendRouteImport: `import ${parentEntityUpper}Routes from "./routes/${parentEntityLower}-routes.ts";`,
       backendRouteUse: `app.use("/api/v1/${parentEntityLower}s", requireAuth, tenantMiddleware, ${parentEntityUpper}Routes);`,
       libraryImports,
     };
@@ -1814,7 +1814,7 @@ const ${parentEntityUpper}EditWrapper = () => {
           type: "frontend",
         },
         {
-          filename: `${parentEntityLower}-routes.js`,
+          filename: `${parentEntityLower}-routes.ts`,
           path: backendEntityPath,
           content: generatedCode.backendRoutes,
           type: "backend",

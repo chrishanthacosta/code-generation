@@ -2161,7 +2161,7 @@ export default ${entityUpper}`;
                   <div className="space-y-1 text-blue-700">
                     <div>
                       • {backendRoutePath}/
-                      {entityName.toLowerCase() || "entity"}-routes.js
+                      {entityName.toLowerCase() || "entity"}-routes.ts
                     </div>
                   </div>
                 </div>
@@ -2196,7 +2196,7 @@ export default ${entityUpper}`;
               },
               backend: {
                 code: generatedCode.backendRoutes,
-                filename: `${entityName.toLowerCase()}-routes.js`,
+                filename: `${entityName.toLowerCase()}-routes.ts`,
               },
             }).map(([key, { code, filename }]) => (
               <TabsContent key={key} value={key} className="space-y-4">
