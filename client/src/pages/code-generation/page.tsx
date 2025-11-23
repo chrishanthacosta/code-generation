@@ -1,4 +1,4 @@
-import { useState, useEffect,   } from "react";
+import { useState, useEffect, } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -102,16 +102,16 @@ const CodeGenerationPage = () => {
   // Load schemas from environment variable or default to "public, sales, hr" using useGetSchemas
   // const schemasEnv = import.meta.env.VITE_DB_SCHEMAS || "public, sales, hr";
   // const availableSchemas = schemasEnv.split(",").map((schema) => schema.trim());
-  
+
   // why schemas not updated
 
   const { data: schemas } = useGetSchemas();
 
   useEffect(() => {
-    
-         console.log("Fetched schemas111:", schemas);
+
+    console.log("Fetched schemas111:", schemas);
     if (schemas && schemas.length > 0) {
- 
+
       setSelectedSchema(schemas[0].schema_name);
       loadTables(schemas[0].schema_name);
     }
@@ -427,40 +427,35 @@ const CodeGenerationPage = () => {
         let zodType = "";
         switch (field.type) {
           case "number":
-            zodType = `z.number()${
-              field.required ? '.min(0, "Must be 0 or greater")' : ".optional()"
-            }`;
+            zodType = `z.number()${field.required ? '.min(0, "Must be 0 or greater")' : ".optional()"
+              }`;
             break;
           case "email":
-            zodType = `z.string()${
-              field.required
-                ? '.email("Invalid email")'
-                : '.email("Invalid email").optional()'
-            }`;
+            zodType = `z.string()${field.required
+              ? '.email("Invalid email")'
+              : '.email("Invalid email").optional()'
+              }`;
             break;
           case "select":
-            zodType = `z.coerce.number()${
-              field.required
-                ? '.min(1, "Selection is required")'
-                : ".optional()"
-            }`;
+            zodType = `z.coerce.number()${field.required
+              ? '.min(1, "Selection is required")'
+              : ".optional()"
+              }`;
             break;
           case "radio":
-            zodType = `z.string()${
-              field.required
-                ? '.min(1, "Selection is required")'
-                : ".optional()"
-            }`;
+            zodType = `z.string()${field.required
+              ? '.min(1, "Selection is required")'
+              : ".optional()"
+              }`;
             break;
           case "boolean":
             zodType = `z.boolean()${field.required ? "" : ".optional()"}`;
             break;
           default:
-            zodType = `z.string()${
-              field.required
-                ? '.min(1, "' + field.label + ' is required")'
-                : ".optional()"
-            }`;
+            zodType = `z.string()${field.required
+              ? '.min(1, "' + field.label + ' is required")'
+              : ".optional()"
+              }`;
         }
         return `  ${field.name}: ${zodType}`;
       })
@@ -485,9 +480,8 @@ const CodeGenerationPage = () => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    ${fieldLabel} ${
-              isRequired ? '<span className="text-red-700">*</span>' : ""
-            }
+                    ${fieldLabel} ${isRequired ? '<span className="text-red-700">*</span>' : ""
+              }
                   </FormLabel>
                   <FormControl>
                     <Select
@@ -499,12 +493,12 @@ const CodeGenerationPage = () => {
                       </SelectTrigger>
                       <SelectContent>
                         ${field.selectOptions
-                          .split(",")
-                          .map(
-                            (option) =>
-                              `<SelectItem value="${option.trim()}">${option.trim()}</SelectItem>`
-                          )
-                          .join("\n                        ")}
+                .split(",")
+                .map(
+                  (option) =>
+                    `<SelectItem value="${option.trim()}">${option.trim()}</SelectItem>`
+                )
+                .join("\n                        ")}
                       </SelectContent>
                     </Select>
                   </FormControl>
@@ -520,9 +514,8 @@ const CodeGenerationPage = () => {
               render={({ field }) => (
                 <FormItem className="space-y-3">
                   <FormLabel>
-                    ${fieldLabel} ${
-              isRequired ? '<span className="text-red-700">*</span>' : ""
-            }
+                    ${fieldLabel} ${isRequired ? '<span className="text-red-700">*</span>' : ""
+              }
                   </FormLabel>
                   <FormControl>
                     <RadioGroup
@@ -531,10 +524,10 @@ const CodeGenerationPage = () => {
                       className="flex flex-col space-y-1"
                     >
                       ${field.radioOptions
-                        .split(",")
-                        .map(
-                          (option) =>
-                            `<FormItem className="flex items-center space-x-3 space-y-0">
+                .split(",")
+                .map(
+                  (option) =>
+                    `<FormItem className="flex items-center space-x-3 space-y-0">
                         <FormControl>
                           <RadioGroupItem value="${option.trim()}" />
                         </FormControl>
@@ -542,8 +535,8 @@ const CodeGenerationPage = () => {
                           ${option.trim()}
                         </FormLabel>
                       </FormItem>`
-                        )
-                        .join("\n                      ")}
+                )
+                .join("\n                      ")}
                     </RadioGroup>
                   </FormControl>
                   <FormMessage />
@@ -559,9 +552,8 @@ const CodeGenerationPage = () => {
                 <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                   <div className="space-y-0.5">
                     <FormLabel className="text-base">
-                      ${fieldLabel} ${
-              isRequired ? '<span className="text-red-700">*</span>' : ""
-            }
+                      ${fieldLabel} ${isRequired ? '<span className="text-red-700">*</span>' : ""
+              }
                     </FormLabel>
                   </div>
                   <FormControl>
@@ -581,9 +573,8 @@ const CodeGenerationPage = () => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    ${fieldLabel} ${
-              isRequired ? '<span className="text-red-700">*</span>' : ""
-            }
+                    ${fieldLabel} ${isRequired ? '<span className="text-red-700">*</span>' : ""
+              }
                   </FormLabel>
                   <FormControl>
                     <Textarea placeholder="Enter ${fieldLabel.toLowerCase()}" {...field} />
@@ -600,9 +591,8 @@ const CodeGenerationPage = () => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    ${fieldLabel} ${
-              isRequired ? '<span className="text-red-700">*</span>' : ""
-            }
+                    ${fieldLabel} ${isRequired ? '<span className="text-red-700">*</span>' : ""
+              }
                   </FormLabel>
                   <FormControl>
                     <Input
@@ -624,14 +614,12 @@ const CodeGenerationPage = () => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    ${fieldLabel} ${
-              isRequired ? '<span className="text-red-700">*</span>' : ""
-            }
+                    ${fieldLabel} ${isRequired ? '<span className="text-red-700">*</span>' : ""
+              }
                   </FormLabel>
                   <FormControl>
-                    <Input type="${
-                      field.type
-                    }" placeholder="Enter ${fieldLabel.toLowerCase()}" {...field} />
+                    <Input type="${field.type
+              }" placeholder="Enter ${fieldLabel.toLowerCase()}" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -696,41 +684,12 @@ const CodeGenerationPage = () => {
 
     const mainComponent = `"use client";
 
-import React from "react";
-import ${entityUpper}Form from "./components/${entityLower}-form";
 import List${entityUpper} from "./components/list-${entityLower}";
 
 const ${entityUpper}Page = () => {
-  const [formOpen, setFormOpen] = React.useState(false);
-  const [editData, setEditData] = React.useState(null);
-  
-  const handleOpenAdd = () => {
-    setEditData(null);
-    setFormOpen(true);
-  };
-
-  const handleOpenEdit = (data) => {
-    setEditData(data);
-    setFormOpen(true);
-  };
-
-  const handleCloseForm = () => {
-    setFormOpen(false);
-    setEditData(null);
-  };
-  
   return (
     <div>
-      <${entityUpper}Form 
-        open={formOpen} 
-        onOpenChange={setFormOpen}
-        editData={editData}
-        onClose={handleCloseForm}
-      />
-      <List${entityUpper} 
-        onOpenAdd={handleOpenAdd}
-        onOpenEdit={handleOpenEdit}
-      />
+      <List${entityUpper}/>
     </div>
   );
 };
@@ -752,12 +711,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
   Select,
   SelectContent,
   SelectItem,
@@ -771,6 +724,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { PackagePlus, Edit } from "lucide-react";
 import { useAdd${entityUpper}Mutation, useUpdate${entityUpper}Mutation } from "../service/mutation";
+import { useGet${entityUpper}ForEdit } from "../service/query";
 import { toast } from "sonner";
 
 ${generateZodSchema()}
@@ -778,14 +732,11 @@ ${generateZodSchema()}
 type ${entityUpper}FormData = z.infer<typeof ${entityLower}Schema>;
 
 interface ${entityUpper}FormProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  editData?: any;
-  onClose: () => void;
+  ${entityLower}_idParam: number | null;
+  onClose: (value: unknown) => void;
 }
 
-const ${entityUpper}Form = ({ open, onOpenChange, editData, onClose }: ${entityUpper}FormProps) => {
-  const isEditing = !!editData;
+const ${entityUpper}Form = ({ ${entityLower}_idParam, onClose }: ${entityUpper}FormProps) => {
   
   const form = useForm<${entityUpper}FormData>({
     resolver: zodResolver(${entityLower}Schema),
@@ -805,47 +756,45 @@ const ${entityUpper}Form = ({ open, onOpenChange, editData, onClose }: ${entityU
 
   const { mutate: add${entityUpper}, isPending: isAdding } = useAdd${entityUpper}Mutation();
   const { mutate: update${entityUpper}, isPending: isUpdating } = useUpdate${entityUpper}Mutation();
+  const { data: editData } = useGet${entityUpper}ForEdit(${entityLower}_idParam);
 
-  // Reset form when dialog opens/closes or editData changes
   useEffect(() => {
-    if (open) {
-      if (editData) {
+    if (editData?.data && ${entityLower}_idParam) {
         // Populate form with edit data
         form.reset({
           ${fields
-            .map((f) => {
-              if (f.type === "number")
-                return `${f.name}: editData.${f.name} || 0`;
-              if (f.type === "select") return `${f.name}: editData.${f.name}`;
-              if (f.type === "boolean")
-                return `${f.name}: editData.${f.name} || false`;
-              return `${f.name}: editData.${f.name} || ""`;
-            })
-            .join(",\n          ")}
+        .map((f) => {
+          if (f.type === "number")
+            return `${f.name}: editData.${f.name} || 0`;
+          if (f.type === "select") return `${f.name}: editData.${f.name}`;
+          if (f.type === "boolean")
+            return `${f.name}: editData.${f.name} || false`;
+          return `${f.name}: editData.${f.name} || ""`;
+        })
+        .join(",\n          ")}
         });
       } else {
         // Reset to default values for add mode
         form.reset({
           ${fields
-            .map((f) => {
-              if (f.type === "number") return `${f.name}: 0`;
-              if (f.type === "select") return `${f.name}: undefined`;
-              if (f.type === "boolean")
-                return `${f.name}: ${f.defaultValue === "true"}`;
-              if (f.type === "radio") return `${f.name}: ""`;
-              return `${f.name}: ""`;
-            })
-            .join(",\n          ")}
+        .map((f) => {
+          if (f.type === "number") return `${f.name}: 0`;
+          if (f.type === "select") return `${f.name}: undefined`;
+          if (f.type === "boolean")
+            return `${f.name}: ${f.defaultValue === "true"}`;
+          if (f.type === "radio") return `${f.name}: ""`;
+          return `${f.name}: ""`;
+        })
+        .join(",\n          ")}
         });
       }
-    }
-  }, [open, editData, form]);
+  }, [editData, ${entityLower}_idParam]);
 
   const onSubmit = async (data: ${entityUpper}FormData) => {
     try {
-      const operation = isEditing ? update${entityUpper} : add${entityUpper};
-      const operationData = isEditing 
-        ? { ...data, item_id: editData.${primaryKey} } 
+      const operation = ${entityLower}_idParam ? update${entityUpper} : add${entityUpper};
+      const operationData = ${entityLower}_idParam 
+        ? { ...data, item_id: Number(${entityLower}_idParam) } 
         : data;
 
       toast.promise(
@@ -853,8 +802,8 @@ const ${entityUpper}Form = ({ open, onOpenChange, editData, onClose }: ${entityU
           operation(operationData, {
             onSuccess: () => {
               form.reset();
-              onClose();
-              resolve(isEditing ? "${entityUpper} updated successfully" : "${entityUpper} added successfully");
+              onClose(null);
+              resolve(${entityLower}_idParam ? "${entityUpper} updated successfully" : "${entityUpper} added successfully");
             },
             onError: (error) => {
               reject(error.message);
@@ -862,9 +811,9 @@ const ${entityUpper}Form = ({ open, onOpenChange, editData, onClose }: ${entityU
           });
         }),
         {
-          loading: isEditing ? "Updating ${entityLower}..." : "Adding ${entityLower}...",
-          success: isEditing ? "${entityUpper} updated successfully" : "${entityUpper} added successfully",
-          error: isEditing ? "Failed to update ${entityLower}" : "Failed to add ${entityLower}",
+          loading: ${entityLower}_idParam ? "Updating ${entityLower}..." : "Adding ${entityLower}...",
+          success: ${entityLower}_idParam ? "${entityUpper} updated successfully" : "${entityUpper} added successfully",
+          error: ${entityLower}_idParam ? "Failed to update ${entityLower}" : "Failed to add ${entityLower}",
         }
       );
     } catch (error) {
@@ -873,18 +822,18 @@ const ${entityUpper}Form = ({ open, onOpenChange, editData, onClose }: ${entityU
   };
 
   const handleReset = () => {
-    if (isEditing && editData) {
+    if (${entityLower}_idParam && editData) {
       form.reset({
         ${fields
-          .map((f) => {
-            if (f.type === "number")
-              return `${f.name}: editData.${f.name} || 0`;
-            if (f.type === "select") return `${f.name}: editData.${f.name}`;
-            if (f.type === "boolean")
-              return `${f.name}: editData.${f.name} || false`;
-            return `${f.name}: editData.${f.name} || ""`;
-          })
-          .join(",\n        ")}
+        .map((f) => {
+          if (f.type === "number")
+            return `${f.name}: editData.${f.name} || 0`;
+          if (f.type === "select") return `${f.name}: editData.${f.name}`;
+          if (f.type === "boolean")
+            return `${f.name}: editData.${f.name} || false`;
+          return `${f.name}: editData.${f.name} || ""`;
+        })
+        .join(",\n        ")}
       });
     } else {
       form.reset();
@@ -894,23 +843,6 @@ const ${entityUpper}Form = ({ open, onOpenChange, editData, onClose }: ${entityU
   const isPending = isAdding || isUpdating;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} modal={true}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>
-            <div className="flex items-center gap-2">
-              {isEditing ? (
-                <Edit className="w-6 h-6 text-primary" />
-              ) : (
-                <PackagePlus className="w-6 h-6 text-primary" />
-              )}
-              <h2 className="text-2xl font-semibold text-primary">
-                {isEditing ? "Edit ${entityUpper}" : "Add New ${entityUpper}"}
-              </h2>
-            </div>
-          </DialogTitle>
-        </DialogHeader>
-        
         <div className="bg-white rounded-lg p-6">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -940,21 +872,19 @@ const ${entityUpper}Form = ({ open, onOpenChange, editData, onClose }: ${entityU
                   disabled={form.formState.isSubmitting || isPending}
                 >
                   {form.formState.isSubmitting || isPending
-                    ? (isEditing ? "Updating..." : "Adding...")
-                    : (isEditing ? "Update ${entityUpper}" : "Add ${entityUpper}")}
+                    ? (${entityLower}_idParam ? "Updating..." : "Adding...")
+                    : (${entityLower}_idParam ? "Update ${entityUpper}" : "Add ${entityUpper}")}
                 </Button>
               </div>
             </form>
           </Form>
         </div>
-      </DialogContent>
-    </Dialog>
   );
 };
 
 export default ${entityUpper}Form;`;
 
-    const listComponent = `import { useState } from "react";
+    const listComponent = `
 import { useGet${entityUpper} } from "../service/query";
 import {
   Package,
@@ -994,30 +924,37 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { AlertDialogHeader } from "@/components/ui/alert-dialog";
+import { usePopup } from "@/lib/usePopup";
+import ${entityUpper}Form from "./${entityLower}-form";
 
-interface List${entityUpper}Props {
-  onOpenAdd: () => void;
-  onOpenEdit: (data: any) => void;
-}
-
-const List${entityUpper} = ({ onOpenAdd, onOpenEdit }: List${entityUpper}Props) => {
+const List${entityUpper} = () => {
   const [page, setPage] = useState(1);
-  ${
-    tableConfig.enableSearch
-      ? 'const [searchTerm, setSearchTerm] = useState("");'
-      : ""
-  }
+  ${tableConfig.enableSearch
+        ? 'const [searchTerm, setSearchTerm] = useState("");'
+        : ""
+      }
   const limit = ${tableConfig.pageSize};
 
-  const { data: ${entityLower}Data } = useGet${entityUpper}(page, limit, ${
-      tableConfig.enableSearch ? "searchTerm" : "false"
-    });
+  const { openPopup } = usePopup();
+
+  const { data: ${entityLower}Data } = useGet${entityUpper}(page, limit, ${tableConfig.enableSearch ? "searchTerm" : "false"
+      });
   const { mutate: delete${entityUpper} } = useDelete${entityUpper}Mutation();
   const totalPages = Math.ceil(${entityLower}Data?.total / limit);
 
-  const handleEdit = (item: any) => {
-    onOpenEdit(item);
-  };
+  const open${entityUpper}Popup = async (${entityLower}_idParam: number | null) => {
+    const result = await openPopup({
+      title: "Manage ${entityUpper}",
+      render: (onClose) => <${entityUpper}Form ${entityLower}_idParam={${entityLower}_idParam} onClose={onClose} />,
+    });
+
+    // queryClient.invalidateQueries({ queryKey: ["${entityLower}"] });
+
+    // Handle the returned data from popup
+    if (result) {
+      console.log("Popup result:", result);
+    }
+  }
 
   const handleDelete = (itemId: string) => {
     toast.promise(
@@ -1044,9 +981,8 @@ const List${entityUpper} = ({ onOpenAdd, onOpenEdit }: List${entityUpper}Props) 
             <CardTitle className="text-primary">${entityUpper} Items</CardTitle>
           </div>
           <div className="flex items-center gap-3">
-            ${
-              tableConfig.enableSearch
-                ? `
+            ${tableConfig.enableSearch
+        ? `
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
@@ -1056,9 +992,9 @@ const List${entityUpper} = ({ onOpenAdd, onOpenEdit }: List${entityUpper}Props) 
                 className="pl-10 w-64"
               />
             </div>`
-                : ""
-            }
-            <Button variant="outline" onClick={onOpenAdd}>
+        : ""
+      }
+            <Button variant="outline" onClick={() => open${entityUpper}Popup(null)}>
               <MdAdd className="h-5 w-5 text-primary mr-2" />
               Add ${entityUpper}
             </Button>
@@ -1100,7 +1036,7 @@ const List${entityUpper} = ({ onOpenAdd, onOpenEdit }: List${entityUpper}Props) 
                         <TableCell className="text-center items-center justify-center flex gap-5">
                           <Edit2
                             className="h-4 w-4 text-blue-600 cursor-pointer hover:text-blue-800"
-                            onClick={() => handleEdit(item)}
+                            onClick={() => open${entityUpper}Popup(item.${primaryKey})}
                           />
                           <Dialog>
                             <DialogTrigger asChild>
@@ -1135,9 +1071,8 @@ const List${entityUpper} = ({ onOpenAdd, onOpenEdit }: List${entityUpper}Props) 
           </div>
         )}
       </CardContent>
-      ${
-        tableConfig.enablePagination
-          ? `
+      ${tableConfig.enablePagination
+        ? `
       <CardFooter className="bg-gray-50">
         <div className="flex justify-between items-center p-4 border-t w-full">
           <Button
@@ -1163,7 +1098,7 @@ const List${entityUpper} = ({ onOpenAdd, onOpenEdit }: List${entityUpper}Props) 
           </Button>
         </div>
       </CardFooter>`
-          : ""
+        : ""
       }
     </Card>
   );
@@ -1174,6 +1109,27 @@ export default List${entityUpper};`;
     const queries = `import { useQuery } from "@tanstack/react-query";
 import Axios from "axios";
 
+
+export const useGet${entityUpper}ForEdit = (
+  ${entityLower}Id: number | null
+) => {
+  const apiUrl = import.meta.env.VITE_API_URL;
+  return useQuery({
+    queryKey: ["${entityLower}", ${entityLower}Id],
+    queryFn: async () => {
+      const response = await Axios.get(
+        \`\${apiUrl}/${entityUpper}/get-${entityLower}/\${${entityLower}Id}\`,
+        {
+          withCredentials: true,
+        }
+      );
+      return response.data;
+    },
+    enabled: !!${entityLower}Id,
+    gcTime: 1000 * 60 * 5,
+  });
+};
+
 export const useGet${entityUpper} = (
   page: number,
   limit: number,
@@ -1183,9 +1139,8 @@ export const useGet${entityUpper} = (
   const apiUrl = import.meta.env.VITE_API_URL;
 
   return useQuery({
-    queryKey: ["${entityLower}", page, limit${
-      tableConfig.enableSearch ? ", searchTerm" : ""
-    }],
+    queryKey: ["${entityLower}", page, limit${tableConfig.enableSearch ? ", searchTerm" : ""
+      }],
     queryFn: async () => {
       const params = new URLSearchParams({
         page: page.toString(),
@@ -1279,12 +1234,11 @@ export const useDelete${entityUpper}Mutation = () => {
 
     const backendRoutes = `import express from "express";
 const ${entityUpper} = express.Router();
+import pool from '../db.js';
 
 // Add ${entityUpper}
 ${entityUpper}.post("/add-${entityLower}", async (req, res) => {
   try {
-    const pool = req.tenantPool;
-    const propertyId = req.propertyId;
     const { ${fields.map((f) => f.name).join(", ")} } = req.body;
 
     const new${entityUpper} = await pool.query(
@@ -1309,14 +1263,11 @@ ${entityUpper}.post("/add-${entityLower}", async (req, res) => {
 // Update ${entityUpper}
 ${entityUpper}.put("/update-${entityLower}", async (req, res) => {
   try {
-    const pool = req.tenantPool;
-    const propertyId = req.propertyId;
     const { ${fields.map((f) => f.name).join(", ")}, item_id } = req.body;
 
     const updated${entityUpper} = await pool.query(
-      \`UPDATE ${tableName} SET ${
-      backendFields.updateFields
-    } WHERE ${primaryKey} = $${fields.length + 1} RETURNING *\`,
+      \`UPDATE ${tableName} SET ${backendFields.updateFields
+      } WHERE ${primaryKey} = $${fields.length + 1} RETURNING *\`,
       [${backendFields.updatePlaceholders}, item_id]
     );
 
@@ -1343,8 +1294,6 @@ ${entityUpper}.put("/update-${entityLower}", async (req, res) => {
 // Delete ${entityUpper}
 ${entityUpper}.delete("/delete-${entityLower}/:id", async (req, res) => {
   try {
-    const pool = req.tenantPool;
-    const propertyId = req.propertyId;
     const ${entityLower}Id = req.params.id;
 
     const deleted${entityUpper} = await pool.query(
@@ -1375,33 +1324,28 @@ ${entityUpper}.delete("/delete-${entityLower}/:id", async (req, res) => {
 // Get All ${entityUpper}
 ${entityUpper}.get("/select-all-${entityLower}", async (req, res) => {
   try {
-    const pool = req.tenantPool;
-    const propertyId = req.propertyId;
-    const { page = 1, limit = ${
-      tableConfig.pageSize
-    }, all${entityUpper} = false${
-      tableConfig.enableSearch ? ', search = ""' : ""
-    } } = req.query;
+    const { page = 1, limit = ${tableConfig.pageSize
+      }, all${entityUpper} = false${tableConfig.enableSearch ? ', search = ""' : ""
+      } } = req.query;
 
     console.log('Pagination params:', { page, limit, all${entityUpper} });
 
     let query = \`SELECT ${fields
-      .filter((f) => f.displayInTable)
-      .map((f) => f.name)
-      .join(", ")} FROM ${tableName}\`;
+        .filter((f) => f.displayInTable)
+        .map((f) => f.name)
+        .join(", ")} FROM ${tableName}\`;
     let queryParams = [];
     let countQuery = \`SELECT COUNT(*) FROM ${tableName}\`;
     let countParams = [];
 
-    ${
-      tableConfig.enableSearch
+    ${tableConfig.enableSearch
         ? `
     // Add search functionality
     if (search && search.trim() !== '') {
       const searchConditions = [${fields
-        .filter((f) => f.searchable)
-        .map((f, index) => `'${f.name} ILIKE $${index + 1}'`)
-        .join(", ")}].join(' OR ');
+          .filter((f) => f.searchable)
+          .map((f, index) => `'${f.name} ILIKE $${index + 1}'`)
+          .join(", ")}].join(' OR ');
       const whereClause = \` WHERE (\${searchConditions})\`;
       query += whereClause;
       countQuery += whereClause;
@@ -1409,36 +1353,33 @@ ${entityUpper}.get("/select-all-${entityLower}", async (req, res) => {
       // Add search parameters
       const searchParam = \`%\${search}%\`;
       ${fields
-        .filter((f) => f.searchable)
-        .map(() => `queryParams.push(searchParam);`)
-        .join("\n      ")}
+          .filter((f) => f.searchable)
+          .map(() => `queryParams.push(searchParam);`)
+          .join("\n      ")}
       ${fields
-        .filter((f) => f.searchable)
-        .map(() => `countParams.push(searchParam);`)
-        .join("\n      ")}
+          .filter((f) => f.searchable)
+          .map(() => `countParams.push(searchParam);`)
+          .join("\n      ")}
     }`
         : ""
-    }
+      }
 
     // Always add ORDER BY and pagination unless all${entityUpper} is true
     if (all${entityUpper} !== 'true' && all${entityUpper} !== true) {
-      ${
-        tableConfig.defaultSort
-          ? `query += \` ORDER BY ${
-              tableConfig.defaultSort
-            } ${tableConfig.defaultSortOrder.toUpperCase()}\`;`
-          : "query += ` ORDER BY ${primaryKey} DESC`;"
+      ${tableConfig.defaultSort
+        ? `query += \` ORDER BY ${tableConfig.defaultSort
+        } ${tableConfig.defaultSortOrder.toUpperCase()}\`;`
+        : "query += ` ORDER BY ${primaryKey} DESC`;"
       }
-      ${
-        tableConfig.enablePagination
-          ? `
+      ${tableConfig.enablePagination
+        ? `
       const pageNum = parseInt(page) || 1;
       const limitNum = parseInt(limit) || ${tableConfig.pageSize};
       const offset = (pageNum - 1) * limitNum;
       query += \` LIMIT \${limitNum} OFFSET \${offset}\`;
       console.log('Final query:', query);
       console.log('Page:', pageNum, 'Limit:', limitNum, 'Offset:', offset);`
-          : ""
+        : ""
       }
     }
 
@@ -1459,6 +1400,41 @@ ${entityUpper}.get("/select-all-${entityLower}", async (req, res) => {
     });
   } catch (err) {
     console.error('Database error:', err);
+    res.status(400).json({
+      success: false,
+      message: err.message,
+    });
+  }
+});
+
+${entityUpper}.get("/get-${entityLower}/:id", async (req, res) => {
+  try {
+    const ${entityLower}Id = req.params.id;
+
+    let query = \`SELECT ${fields
+        .filter((f) => f.displayInTable)
+        .map((f) => f.name)
+        .join(", ")} FROM ${tableName}
+       WHERE resource_id = $1\`;
+
+    const result = await pool.query(
+      query,
+      [${entityLower}Id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Resource not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: result.rows[0],
+    });
+  } catch (err) {
+    console.error("Database error:", err);
     res.status(400).json({
       success: false,
       message: err.message,
@@ -1551,8 +1527,8 @@ export default ${entityUpper}`;
                           isLoadingTables
                             ? "Loading tables..."
                             : tables.length === 0
-                            ? "No tables found"
-                            : "Select Table"
+                              ? "No tables found"
+                              : "Select Table"
                         }
                       />
                     </SelectTrigger>
